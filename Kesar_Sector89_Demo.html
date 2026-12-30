@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d0c0a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-28 -60 460 460'%3E%3Crect x='-28' y='-60' width='460' height='460' rx='90' fill='%230d0c0a'/%3E%3Cpath fill='%23f4efe6' fill-rule='evenodd' d='M41 38H90V261H237V302H41ZM123 38H265A90 90 0 0 1 297 208L363 302H307L248 217H172V240H123ZM172 79V177H255A49 49 0 0 0 255 79Z'/%3E%3C/svg%3E">
 <title>Sector 89 builder floor</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +42,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .top{top:calc(84px + var(--st));padding:0 24px;text-align:center}
 .top h1{font-size:clamp(34px,9.6vw,64px);line-height:1.12;margin:10px auto 0;max-width:13em}
 .top p{color:#f4efe6;margin-top:12px}.top{text-shadow:0 1px 14px rgba(20,14,30,.55)}
-.bottom{bottom:0;padding:110px 20px calc(92px + var(--sb));background:linear-gradient(to top,rgba(10,9,7,.94) 0,rgba(10,9,7,.8) 50%,rgba(10,9,7,0) 100%)}
+.bottom{bottom:0;padding:110px 20px calc(110px + var(--sb));background:linear-gradient(to top,rgba(10,9,7,.94) 0,rgba(10,9,7,.8) 50%,rgba(10,9,7,0) 100%)}
 .bottom .card{max-width:460px}
 .card h3{font-size:clamp(27px,7.6vw,38px);line-height:1.16;margin:4px 0 6px}
 .card p{color:#d8d0c3;max-width:36ch}
@@ -65,13 +66,22 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ib{height:44px;min-width:44px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;border:1px solid var(--line);background:rgba(13,12,10,.6);font-size:15px;white-space:nowrap}
 .ib svg{width:20px;height:20px;flex:none}
 #music[aria-pressed=true]{background:var(--gold);color:#1a1712}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;gap:10px;padding:0 16px calc(18px + var(--sb));transition:opacity .3s,visibility 0s;max-width:500px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;gap:10px;padding:0 16px calc(36px + var(--sb));transition:opacity .3s,visibility 0s;max-width:500px}
 .dock.off{opacity:0;visibility:hidden;transition-delay:0s,.3s}
 .dock .ib{height:50px;border-radius:25px;background:rgba(23,21,18,.88)}
 #play{flex:1.35;background:var(--gold);color:#1a1712;font-weight:700;border-color:transparent}
 #menu{flex:1}
 .dock .wa{width:50px;padding:0;background:var(--wa);color:#08130c;border-color:transparent;flex:none}
 .dock .wa svg{width:26px;height:26px}
+
+/* Legitray credit: small during the film, larger at the end of the page */
+.credit{position:fixed;right:16px;bottom:calc(9px + var(--sb));z-index:4;display:flex;align-items:center;gap:7px;font-size:12px;line-height:18px;color:#f4efe6;pointer-events:none;text-shadow:0 0 5px #0d0c0a,0 1px 2px #0d0c0a;transition:opacity .3s}
+.credit svg{width:20px;height:17px;filter:drop-shadow(0 0 2px #0d0c0a)}
+.credit.off{opacity:0}
+.made{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.made svg{width:52px;height:43px;flex:none}
+.made small{display:block;color:var(--muted);font-size:14px}
+.made b{font-family:var(--serif);font-weight:400;font-size:18px}
 
 /* room menu */
 #sheet{position:fixed;inset:0;z-index:9;background:rgba(5,4,3,.66);display:flex;align-items:flex-end}
@@ -136,6 +146,8 @@ textarea{min-height:84px;resize:vertical}
 
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheett" hidden><div class="in"><header><h2 id="sheett" data-hi="कहाँ चलें?">Go to</h2><button class="ib" id="close" data-hi="बंद करें">Close</button></header><ul id="rooms"></ul></div></div>
 
+<div class="credit" id="credit"><svg viewBox="41 38 322 264" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M41 38H90V261H237V302H41ZM123 38H265A90 90 0 0 1 297 208L363 302H307L248 217H172V240H123ZM172 79V177H255A49 49 0 0 0 255 79Z"/></svg><span data-hi="Legitray Marketing Agency द्वारा निर्मित">Made by Legitray Marketing Agency</span></div>
+
 <div id="track"></div>
 
 <main id="info"><div class="w">
@@ -175,6 +187,7 @@ textarea{min-height:84px;resize:vertical}
   <button class="btn again" id="again" data-hi="फ़िल्म दोबारा देखें">Watch the film again</button>
   <p class="note" style="margin-top:28px" data-hi="*कीमत Kesar Properties के विज्ञापन के अनुसार है; अंतिम कीमत पूछताछ पर। सही पता माँगने पर बताया जाएगा। 3D बिल्डिंग और आसपास का इलाका केवल समझाने के लिए (illustrative) है; अंदर की तस्वीरें प्रॉपर्टी के वॉकथ्रू वीडियो से हैं। यह सैंपल पेज Legitray ने डेमो के तौर पर बनाया है, यह प्रकाशित नहीं है।">*Price as advertised by Kesar Properties; final price on enquiry. Exact address shared on request. The 3D building and neighbourhood are illustrative; interiors are from the property's walkthrough video. Sample page prepared by Legitray as a demo, not published.</p>
 </section>
+<footer class="made"><svg viewBox="41 38 322 264" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M41 38H90V261H237V302H41ZM123 38H265A90 90 0 0 1 297 208L363 302H307L248 217H172V240H123ZM172 79V177H255A49 49 0 0 0 255 79Z"/></svg><div><small data-hi="यह वेबसाइट बनाई है">Website made by</small><b>Legitray Marketing Agency</b></div></footer>
 </div></main>
 
 <script>
@@ -231,7 +244,7 @@ var infoOn=null,prog=$('prog');
 function ui(p){
   prog.style.transform='scaleX('+p.toFixed(4)+')';
   ovs.forEach(function(o){cls(o,p>=o.a&&p<o.b);});
-  var inf=window.scrollY>filmLen+H*0.45; if(inf!==infoOn){infoOn=inf;$('dock').classList.toggle('off',inf);}
+  var inf=window.scrollY>filmLen+H*0.45; if(inf!==infoOn){infoOn=inf;$('dock').classList.toggle('off',inf);$('credit').classList.toggle('off',inf);}
   $('hud').classList.toggle('solid',window.scrollY>filmLen+H*0.8);
 }
 // Frames are drawn only while something moves, so the phone stays cool.
